@@ -18,4 +18,29 @@ it to your catalog.
 
 You supply the source books. Your files and populated catalog stay local.
 
+## Run from this checkout
+
+Place `mf-pipeline` and `monster-finder-design` beside this checkout. Put
+[af-source-md](https://github.com/dtnorris/af-source-md) at
+`../adventure-finder-components/af-source-md`. Install the pipeline's Ruby
+dependencies in `mf-pipeline` with `bundle install`.
+
+Copy `config/nmc.example.yml` to `config/nmc.yml` once. Git ignores the
+local copy. Set the paths to your private library, Markdown sources,
+registry, PDF collection and storage directories. Create separate work
+and catalog directories before the first run. Keep the same pair for
+future runs.
+
+From this checkout, replace the quoted title with the exact name in your
+library. These checks leave the work directory and catalog unchanged.
+
+```sh
+bin/nmc status
+bin/nmc identify "Book title" --dry-run
+```
+
+Omit `--dry-run` to create a proposal. Follow the review instructions
+in the pipeline output. Only `accept` advances the catalog. The launcher
+sets the configuration and reader paths for each command automatically.
+
 [MIT License](LICENSE)

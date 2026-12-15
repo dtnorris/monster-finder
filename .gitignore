@@ -1,0 +1,4 @@
+# Keep machine settings and editor backups private.
+/config/*
+!/config/nmc.example.yml
+.DS_Store

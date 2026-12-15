@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Run the sibling pipeline with this checkout's settings, from any directory.
+# Pass arguments through unchanged and preserve the pipeline's exit status.
+root = File.expand_path("../..", __dir__)
+pipeline = File.join(root, "mf-pipeline")
+command = File.join(pipeline, "bin", "nmc")
+abort "Missing #{command}. Install mf-pipeline alongside monster-finder." unless File.file?(command)
+
+env = {
+  "NMC_CONFIG" => File.expand_path("../config/nmc.yml", __dir__),
+  "AF_SOURCE_MD_ROOT" => File.join(root, "adventure-finder-components", "af-source-md"),
+  "BUNDLE_GEMFILE" => File.join(pipeline, "Gemfile"),
+  "BUNDLE_FROZEN" => "true"
+}
+exec(env, RbConfig.ruby, "-rbundler/setup", command, *ARGV)

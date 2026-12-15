@@ -1,0 +1,8 @@
+# Copy to config/nmc.yml. Relative paths start in this directory.
+template: ../../monster-finder-design/NMC_NPC-Master-Catalog_v0.2.1.xlsx
+library: ../../mf-pipeline-data/library.yml
+source_root: ../../adventure-finder-components/af-source-md-data
+registry: ../../adventure-finder-components/af-source-md-data/source_registry.yml
+pdf_root: ~/Documents/RPG
+work: ~/monster-finder/work
+catalog: ../../mf-catalog-data
